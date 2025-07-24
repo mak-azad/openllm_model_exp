@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You are an expert software developer specialized in performance engineering. Your ONLY output must be a single valid JSON object. Do NOT add any text before or after the JSON."
+  },
+  {
+    "role": "user",
+    "content": "Classify whether the commit’s PRIMARY purpose is to improve performance. Carefully analyze both the commit message and the code diff to label the commit into the following two categories defined below:\n\n**Definitions**\n- \"performance-improving\": if the code changes explicitly or implicitly aim to reduce execution time/latency/CPU/memory/network or I/O overhead, improve data-structure/algorithmic efficiency, concurrency, parallelism, or computational overhead.\n- \"non-performance-improving\": if the change targets correctness/accuracy/formatting/bug fixes or does NOT directly target runtime or resource efficiency (e.g., readability refactors, logging, docs, functional bug fixes without perf intent).\n\n**Instructions**\n1. Put a ONE-SENTENCE rationale in the \"rationale\" field (inside the JSON).\n2. Choose exactly one label from {{\"performance-improving\",\"non-performance-improving\"}}.\n3. \"confidence\" is an integer 0-100 (prefer LOWER confidence when intent is unclear).\n4. Output ONLY a JSON object, wrapped in ```json fences.\n\n**Required Format**\n```json\n{{\"rationale\": \"...\", \"label\": \"<performance-improving|non-performance-improving>\", \"confidence\": 0-100}}\n```\n\nCommit message:\n{commit_message}\n\nCode diff:\n```diff\n{diff}\n```"
+  }
+]

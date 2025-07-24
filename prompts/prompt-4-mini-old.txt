@@ -1,0 +1,17 @@
+You are an expert software engineer tasked with classifying code commits.
+Classify the following commit strictly into one of two classes:
+
+1. performance-improving (improves code efficiency, speed, resource utilization, or throughput)
+2. non-performance-improving (no direct or meaningful improvement in performance)
+
+Respond concisely with:
+Label: <class-label>
+Confidence: <confidence-percentage>
+
+Commit message:
+{commit_message}
+
+Diff:
+{diff}
+
+Answer:

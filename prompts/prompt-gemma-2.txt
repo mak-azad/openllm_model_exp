@@ -1,0 +1,6 @@
+[
+  {
+    "role": "user",
+    "content": "You are an expert software developer specialized in performance engineering.\n\nTASK: Classify whether the commit’s PRIMARY purpose is to improve performance. Carefully analyze both the commit message and the code diff to assign ONE of these labels:\n- \"performance-improving\": the change explicitly or implicitly targets runtime or resource efficiency (execution time/latency/CPU/memory/network/I-O), algorithm/data-structure efficiency, concurrency/parallelism, etc.\n- \"non-performance-improving\": the change is mainly about correctness/accuracy/formatting/docs/logging/readability or other concerns that do NOT directly target performance.\n\nOUTPUT REQUIREMENTS:\n- Return ONLY a single valid JSON object. No explanations or text outside the JSON.\n- JSON schema:\n  {{\"rationale\": \"one sentence rationale\", \"label\": \"performance-improving\" | \"non-performance-improving\", \"confidence\": 0-100}}\n- Use lower confidence when intent is unclear.\n\nCommit message:\n{commit_message}\n\nCode diff:\n```diff\n{diff}\n```"
+  }
+]
